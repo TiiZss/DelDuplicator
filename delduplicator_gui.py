@@ -12,8 +12,8 @@ import sys
 import os
 import signal
 
-APP_VERSION = "3.1.9"
-GUI_SUBVERSION = "GUI.9"
+APP_VERSION = "3.1.10"
+GUI_SUBVERSION = "GUI.10"
 
 
 class DelDuplicatorGUI:
@@ -86,6 +86,13 @@ class DelDuplicatorGUI:
         ttk.Label(frame_config, text="Excluir Ext:").grid(row=3, column=0, sticky="w")
         self.exclude_ext = tk.StringVar()
         ttk.Entry(frame_config, textvariable=self.exclude_ext).grid(row=3, column=1, columnspan=3, sticky="ew", padx=5, pady=2)
+
+        self.borrar_vacias = tk.BooleanVar(value=False)
+        ttk.Checkbutton(
+            frame_config,
+            text="Borrar carpetas vacías",
+            variable=self.borrar_vacias,
+        ).grid(row=4, column=0, columnspan=4, sticky="w", pady=4)
         
         # Botones Acción
         frame_btns = ttk.Frame(parent, padding=10)
@@ -179,10 +186,26 @@ class DelDuplicatorGUI:
         if self.action_var.get() == "move":
             dest = self.move_path.get()
             if not dest: return messagebox.showerror("Error", "Falta destino mover.")
+            if self.borrar_vacias.get() and not messagebox.askyesno(
+                "Confirmar",
+                "Se moverán los duplicados y se borrarán las carpetas que queden vacías. ¿Continuar?",
+            ):
+                return
             cmd.extend(["--mover", dest])
         elif self.action_var.get() == "delete":
-            if not messagebox.askyesno("Confirmar", "Vas a borrar permanentemente. ¿Seguro?"): return
+            aviso = "Vas a borrar permanentemente. ¿Seguro?"
+            if self.borrar_vacias.get():
+                aviso = "Vas a borrar duplicados y las carpetas que queden vacías. ¿Seguro?"
+            if not messagebox.askyesno("Confirmar", aviso): return
             cmd.append("--borrar")
+        elif self.borrar_vacias.get() and not messagebox.askyesno(
+            "Confirmar",
+            "Se borrarán las carpetas vacías. Los archivos no se modificarán. ¿Continuar?",
+        ):
+            return
+
+        if self.borrar_vacias.get():
+            cmd.append("--borrar-vacias")
             
         if self.include_ext.get().strip():
             cmd.append("--include")

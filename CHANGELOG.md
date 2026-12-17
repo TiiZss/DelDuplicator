@@ -2,7 +2,15 @@
 
 ## [Unreleased]
 
-### Fixed - Unreleased
+## [v3.1.10] - 2026-12-17
+
+### Added - v3.1.10
+
+- Opción `--borrar-vacias` y casilla en la GUI para eliminar carpetas vacías tras el análisis. No borra la raíz escaneada, la cuarentena ni carpetas de sistema o de herramientas (`.git`, `node_modules`, etc.).
+
+## [v3.1.9] - 2026-09-08
+
+### Fixed - v3.1.9
 
 - CLI: corregido `NameError` por imports faltantes (`argparse`, `re`) en `delduplicator.py`.
 - CLI: aplicado filtrado real de extensiones para `--include` y `--exclude`.
@@ -13,7 +21,7 @@
 - Seguridad GUI: revisado uso de `subprocess` y cerrados hallazgos low de Bandit con anotaciones auditadas.
 - GUI: barra de progreso general + barra de accion por archivo, texto azul sin recorte y versionada a v3.1.9 (GUI.9).
 
-### Added - Unreleased
+### Added - v3.1.9
 
 - Documentacion operativa en raiz:
   - `CLAUDE.md`

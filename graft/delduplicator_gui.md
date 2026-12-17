@@ -1,20 +1,30 @@
----
-covers: []
----
 # delduplicator_gui.py
 
-- DelDuplicatorGUI · class · L14-L230 — class DelDuplicatorGUI
-- __init__ · method · L15-L44 — def __init__(self, root)
-- init_scan_tab · method · L46-L99 — def init_scan_tab(self, parent): # 1. Directorio
-- init_restore_tab · method · L101-L115 — def init_restore_tab(self, parent)
-- browse_dir · method · L118-L120 — def browse_dir(self, var)
-- browse_log · method · L122-L124 — def browse_log(self)
-- toggle_move_entry · method · L126-L132 — def toggle_move_entry(self)
-- log · method · L134-L138 — def log(self, text)
-- cancel_process · method · L140-L144 — def cancel_process(self)
-- run_process_scan · method · L147-L169 — def run_process_scan(self)
-- run_process_restore · method · L171-L177 — def run_process_restore(self)
-- start_thread · method · L179-L190 — def start_thread(self, cmd)
-- execute · method · L192-L219 — def execute(self, cmd)
-- update_progress · method · L221-L223 — def update_progress(self, p)
-- finish_process · method · L225-L230 — def finish_process(self)
+- DelDuplicatorGUI · class · L19-L464 — class DelDuplicatorGUI
+- __init__ · method · L20-L51 — def __init__(self, root)
+- init_scan_tab · method · L53-L125 — def init_scan_tab(self, parent): # 1. Directorio
+- init_restore_tab · method · L127-L141 — def init_restore_tab(self, parent)
+- browse_dir · method · L144-L146 — def browse_dir(self, var)
+- browse_log · method · L148-L150 — def browse_log(self)
+- toggle_move_entry · method · L152-L158 — def toggle_move_entry(self)
+- _safe_log_text · method · L160-L164 — def _safe_log_text(self, text)
+- log · method · L166-L171 — def log(self, text)
+- cancel_process · method · L173-L177 — def cancel_process(self)
+- run_process_scan · method · L180-L218 — def run_process_scan(self)
+- run_process_restore · method · L220-L226 — def run_process_restore(self)
+- start_thread · method · L228-L244 — def start_thread(self, cmd)
+- execute · method · L246-L265 — def execute(self, cmd)
+- _consume_process_output · method · L267-L280 — def _consume_process_output(self, stdout_stream)
+- _flush_output_fragments · method · L282-L297 — def _flush_output_fragments(self, buffer)
+- _process_output_fragment · method · L299-L350 — def _process_output_fragment(self, fragment)
+- _handle_hashing_output · method · L352-L365 — def _handle_hashing_output(self, line_clean)
+- _handle_duplicate_output · method · L367-L378 — def _handle_duplicate_output(self, line_clean)
+- _parse_hashing_output · method · L380-L403 — def _parse_hashing_output(self, line_clean)
+- _extract_action_progress · method · L405-L422 — def _extract_action_progress(self, suffix)
+- update_progress · method · L424-L427 — def update_progress(self, p)
+- update_action_progress · method · L429-L432 — def update_action_progress(self, p)
+- set_current_file · method · L434-L436 — def set_current_file(self, current_file)
+- set_stage · method · L438-L440 — def set_stage(self, stage_name)
+- _refresh_status_label · method · L442-L446 — def _refresh_status_label(self)
+- _sync_status_wraplength · method · L448-L452 — def _sync_status_wraplength(self, event=None)
+- finish_process · method · L454-L464 — def finish_process(self)
