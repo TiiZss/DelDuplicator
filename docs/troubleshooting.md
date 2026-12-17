@@ -36,7 +36,20 @@ Accion:
 - Evitar UPDATE directo sobre cursor que itera SELECT.
 - Cargar resultados en memoria antes de modificar filas.
 
-## 4) Recuperacion tras mover duplicados
+## 4) Carpetas vacías que no desaparecen
+
+Sintoma:
+
+- Tras limpiar duplicados siguen quedando carpetas, o `--borrar-vacias` no borra alguna.
+
+Accion:
+
+- La opción no borra la carpeta que se está escaneando, aunque quede vacía.
+- No entra en la carpeta de `--mover` ni en directorios de sistema o de herramientas (`.git`, `node_modules`, `.venv`, etc.).
+- Una carpeta con `delduplicator.db` no está vacía y se conserva.
+- En simulación de archivos (sin `--borrar` ni `--mover`), solo se eliminan las carpetas que ya estaban vacías. Las que se vacían al quitar duplicados desaparecen en una pasada real con la opción activa.
+
+## 5) Recuperacion tras mover duplicados
 
 Sintoma:
 

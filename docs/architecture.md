@@ -18,7 +18,7 @@ DelDuplicator es una herramienta para detectar y gestionar archivos duplicados c
 
 ## Principios tecnicos
 
-- Seguridad primero: dry-run por defecto en acciones destructivas.
+- Seguridad primero: dry-run por defecto en acciones destructivas. El borrado de carpetas vacías es opt-in (`--borrar-vacias`) y no elimina la raíz ni la cuarentena.
 - Trazabilidad: logs para operaciones de movimiento/restauracion.
 - Rendimiento: indexado con SQLite y hashing bajo demanda.
 

@@ -16,6 +16,7 @@ Script profesional para la detección y eliminación (o movimiento seguro) de ar
     *   **Protección de Sistema**: Ignora carpetas críticas (`Windows`, `Program Files`, `.git`) por defecto.
     *   **Hardlinks**: Detecta y respeta enlaces físicos del sistema de archivos.
     *   **Dry Run**: No elimina nada por defecto.
+    *   **Carpetas vacías**: Con `--borrar-vacias` limpia directorios vacíos sin tocar la raíz ni la cuarentena.
 *   **🧠 Inteligente**:
     *   Detecta cual es la "copia" (`archivo (1).txt`) y prefiere mantener el original (`archivo.txt`).
     *   Barra de progreso visual durante el hashing.
@@ -56,6 +57,13 @@ python delduplicator.py . --mover "D:\Duplicados_Cuarentena"
 ```powershell
 python delduplicator.py . --borrar
 ```
+
+**4. Borrar carpetas vacías**
+Al final del proceso elimina carpetas sin contenido. No borra la carpeta escaneada ni la de cuarentena (`--mover`).
+```powershell
+python delduplicator.py . --borrar --borrar-vacias
+```
+También puede usarse sola: los archivos no se tocan y solo desaparecen las carpetas que ya están vacías.
 
 ## 📝 Changelog
 

@@ -48,6 +48,37 @@ Evidencias:
 
 ## Feature Instances
 
+### Feature: borrar-carpetas-vacias
+
+- Branch: release/v3.1.10
+- Objetivo: borrar carpetas vacías tras el análisis, sin tocar la raíz ni la cuarentena.
+- Responsable: mantenimiento del repositorio.
+- Estado: Done
+- Fecha inicio: 2026-12-17
+- Fecha objetivo: 2026-12-17
+
+Checklist de ejecucion:
+
+- [x] Revisar repos similares en GitHub y documentar reutilizacion.
+- [x] Implementacion terminada y revisada.
+- [x] Tests en verde.
+- [x] Auditoria de seguridad sin hallazgos criticos abiertos.
+- [x] Problems panel limpio en archivos tocados.
+- [x] Documentacion actualizada: README, CHANGELOG, docs/kanban.md, docs/architecture.md, docs/troubleshooting.md.
+- [x] Graft revisado y actualizado si hubo cambios grandes.
+- [ ] Texto generado humanizado con Humanizer (si disponible). Herramienta no instalada.
+- [x] Tag y release listos para publicacion (si aplica).
+
+Evidencias:
+
+- PR: publicación directa en `master` como v3.1.10
+- Commit(s): release v3.1.10
+- Resultado tests: `python -m unittest tests.test_empty_dirs` y escaneo real en directorio temporal.
+- Resultado auditoria seguridad: Bandit sobre los módulos Python del proyecto.
+- Problemas pendientes: ninguno en los archivos de esta feature.
+- Release: `docs/releases/v3.1.10.md`
+- Reutilización: mismo recorrido de abajo hacia arriba que ya usa `restore.py` al intentar `rmdir` de la carpeta de cuarentena vacía, ampliado a un barrido explícito del árbol escaneado.
+
 ### Feature: workflow-governance-baseline-clean
 
 - Branch: feature/workflow-governance-baseline-clean
@@ -67,7 +98,7 @@ Checklist de ejecucion:
 - [x] Documentacion actualizada: README, CHANGELOG, docs/kanban.md, docs/architecture.md, docs/troubleshooting.md.
 - [x] Graft revisado y actualizado si hubo cambios grandes.
 - [ ] Texto generado humanizado con Humanizer (si disponible).
-- [ ] Tag y release listos para publicacion (si aplica).
+- [x] Tag y release listos para publicacion (si aplica). Publicado como v3.1.9.
 
 Evidencias:
 
@@ -91,6 +122,7 @@ Evidencias:
 
 ## Done
 
+- Opción de borrado de carpetas vacías (`--borrar-vacias` y casilla en la GUI).
 - Creado mapa operativo en CLAUDE.md.
 - Creados metadatos de flujo: MEMORY.md, LEARNINGS.md, decisions.md.
 - Definido checklist pre-release dentro de docs/kanban.md.

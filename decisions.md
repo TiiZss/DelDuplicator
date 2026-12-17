@@ -64,6 +64,12 @@
 - Motivo: requiere separacion estructural amplia para cumplir umbral del analizador (15).
 - Impacto: queda un warning de calidad no bloqueante para planificar en una feature dedicada.
 
+## 2026-12-17 - Borrado opt-in de carpetas vacías
+
+- Decision: `--borrar-vacias` elimina solo directorios sin entradas, de abajo hacia arriba, y nunca la raíz escaneada, la cuarentena ni rutas de sistema o de herramientas.
+- Motivo: tras mover o borrar duplicados quedan carpetas huérfanas, pero un barrido ciego puede llevarse la raíz, el destino de restauración o un enlace.
+- Impacto: la opción es explícita en CLI y GUI (con confirmación). Sin `--borrar` ni `--mover`, los archivos no cambian.
+
 ## 2026-09-07 - Refactor de complejidad completado
 
 - Decision: descomponer `escanear_y_eliminar` en helpers por fase y predicados de filtrado.

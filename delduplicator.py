@@ -4,6 +4,7 @@
 
 import os
 import hashlib
+import stat
 import sys
 import argparse
 import re
@@ -746,7 +747,64 @@ def _phase_deduplicate(conn, cursor, mover_a, borrar_realmente, script_path):
 
     return contador_duplicados, espacio_liberado
 
-def escanear_y_eliminar(directorio, borrar_realmente, mover_a=None, includes=None, excludes=None, db_file=None):  # NOSONAR
+
+def _is_reparse_dir(directory):
+    try:
+        if directory.is_symlink():
+            return True
+        if os.name == "nt":
+            attrs = os.lstat(directory).st_file_attributes
+            return bool(attrs & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+    except OSError:
+        return True
+    return False
+
+
+def _skip_empty_dir(directory, ruta_base, path_mover_abs):
+    if directory == ruta_base:
+        return True
+    if _is_reparse_dir(directory):
+        return True
+    if path_mover_abs is not None and (directory == path_mover_abs or path_mover_abs in directory.parents):
+        return True
+    return any(part in SYSTEM_DIRS or part in IGNORED_DIRS for part in directory.parts)
+
+
+def _purge_empty_directories(ruta_base, path_mover_abs, apply_changes):
+    root = Path(ruta_base).resolve()
+    mover = Path(path_mover_abs).resolve() if path_mover_abs else None
+    removed = 0
+
+    print(">> FASE 5: Carpetas vacías...")
+    for dirpath, _dirnames, _filenames in os.walk(root, topdown=False, followlinks=False):
+        current = Path(dirpath)
+        if _skip_empty_dir(current, root, mover):
+            continue
+        try:
+            if any(current.iterdir()):
+                continue
+        except OSError as exc:
+            print(f"  Carpeta omitida ({exc}): {current}")
+            continue
+
+        if not apply_changes:
+            print(f"  Acción:    Se borraría carpeta vacía (Simulación) ⚠️  {current}")
+            removed += 1
+            continue
+
+        try:
+            current.rmdir()
+        except OSError as exc:
+            print(f"  Acción:    ERROR BORRANDO CARPETA ({exc}) ❌  {current}")
+            continue
+
+        print(f"  Acción:    CARPETA VACÍA ELIMINADA ✅  {current}")
+        removed += 1
+
+    return removed
+
+
+def escanear_y_eliminar(directorio, borrar_realmente, mover_a=None, includes=None, excludes=None, db_file=None, borrar_vacias=False):  # NOSONAR
     ruta_base = Path(directorio).resolve()
     if not ruta_base.exists():
         print(f"Error: El directorio '{ruta_base}' no existe.")
@@ -759,6 +817,7 @@ def escanear_y_eliminar(directorio, borrar_realmente, mover_a=None, includes=Non
     acciones = []
     if borrar_realmente: acciones.append("BORRADO PERMANENTE")
     if mover_a: acciones.append(f"MOVER A '{mover_a}'")
+    if borrar_vacias: acciones.append("BORRAR CARPETAS VACÍAS")
     
     modo_txt = " + ".join(acciones) if acciones else "MODO SIMULACIÓN (DRY RUN)"
     if not acciones: modo_txt += " (No se harán cambios)"
@@ -775,6 +834,7 @@ def escanear_y_eliminar(directorio, borrar_realmente, mover_a=None, includes=Non
     
     contador_duplicados = 0
     espacio_liberado = 0
+    carpetas_vacias = 0
     success = False
     
     try:
@@ -809,6 +869,8 @@ def escanear_y_eliminar(directorio, borrar_realmente, mover_a=None, includes=Non
             borrar_realmente,
             script_path,
         )
+        if borrar_vacias:
+            carpetas_vacias = _purge_empty_directories(ruta_base, path_mover_abs, True)
         success = True
 
     except KeyboardInterrupt:
@@ -824,6 +886,8 @@ def escanear_y_eliminar(directorio, borrar_realmente, mover_a=None, includes=Non
     print(f"Estado: {modo_txt}")
     print(f"Duplicados procesados: {contador_duplicados}")
     print(f"Espacio (potencial):   {espacio_liberado / (1024 * 1024):.2f} MB")
+    if borrar_vacias:
+        print(f"Carpetas vacías eliminadas: {carpetas_vacias}")
     
     if mover_a:
         log_path = Path(mover_a).resolve() / "restore_log.txt"
@@ -860,6 +924,11 @@ EJEMPLOS:
     
     parser.add_argument("--include", nargs="+", help="Extensiones a INCLUIR")
     parser.add_argument("--exclude", nargs="+", help="Extensiones a EXCLUIR")
+    parser.add_argument(
+        "--borrar-vacias",
+        action="store_true",
+        help="Elimina carpetas vacías bajo el directorio (no borra la raíz ni la cuarentena).",
+    )
     
     parser.add_argument("--db-file", help="Ruta archivo DB (Opcional)")
     
@@ -871,5 +940,6 @@ EJEMPLOS:
         mover_a=args.mover, 
         includes=args.include, 
         excludes=args.exclude,
-        db_file=args.db_file
+        db_file=args.db_file,
+        borrar_vacias=args.borrar_vacias,
     )

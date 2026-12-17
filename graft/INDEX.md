@@ -9,13 +9,7 @@ The same graph is queryable as MCP tools (`graft_find_code`, `graft_find_all`,
 as the `graft` CLI everywhere else. Edges — who calls what — live only in the
 graph, not in these files: `graft callers <symbol>` is the only way to read them.
 
-## Concepts
-
-- [delduplicator](delduplicator.md) — delduplicator
-- [delduplicator_gui](delduplicator_gui.md) — delduplicator_gui
-- [restore](restore.md) — restore
-
 ## Files
 
-3 per-file wiring cards mirror the source tree under `graft/` (3 carry extracted symbols). They are deliberately not enumerated here —
+4 per-file wiring cards mirror the source tree under `graft/` (4 carry extracted symbols). They are deliberately not enumerated here —
 `grep` a symbol or `find`/`ls` a filename under `graft/` to land on the card for that file.
